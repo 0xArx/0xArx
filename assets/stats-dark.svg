@@ -9,7 +9,7 @@
 <text x="48" y="70" class="t" font-size="30" font-weight="700" fill="#e6edf3">9 years on GitHub</text>
 <text x="50" y="98" class="t" font-size="16" fill="#8b98a9">Developer since Nov 2017 · @0xArx</text>
 <rect x="992" y="52" width="160" height="30" rx="15" fill="none" stroke="url(#acc)"/>
-<text x="1072" y="72" text-anchor="middle" class="m" font-size="13" fill="#8b98a9">updated 2026-12-03</text>
+<text x="1072" y="72" text-anchor="middle" class="m" font-size="13" fill="#8b98a9">updated 2026-12-04</text>
 <g>
 <rect x="48" y="120" width="264" height="92" rx="12" fill="#0f1624" stroke="#1f2a3c"/>
 <text x="70" y="168" class="t" font-size="34" font-weight="700" fill="#e6edf3">2,390</text>
@@ -19,7 +19,7 @@
 <text x="350" y="194" class="t" font-size="15" fill="#8b98a9">in the last year</text></g><g>
 <rect x="608" y="120" width="264" height="92" rx="12" fill="#0f1624" stroke="#1f2a3c"/>
 <text x="630" y="168" class="t" font-size="34" font-weight="700" fill="#e6edf3">13</text>
-<text x="630" y="194" class="t" font-size="15" fill="#8b98a9">day best streak (now 9)</text></g><g>
+<text x="630" y="194" class="t" font-size="15" fill="#8b98a9">day best streak (now 0)</text></g><g>
 <rect x="888" y="120" width="264" height="92" rx="12" fill="#0f1624" stroke="#1f2a3c"/>
 <text x="910" y="168" class="t" font-size="34" font-weight="700" fill="#e6edf3">226</text>
 <text x="910" y="194" class="t" font-size="15" fill="#8b98a9">days with commits</text></g><g>
