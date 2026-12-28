@@ -37,6 +37,20 @@ Fixes I've contributed to the AI and agent tools I use every day: 51 pull reques
 <a href="https://github.com/pulls?q=is%3Apr+author%3A0xArx+-user%3A0xArx">See all 51 pull requests →</a>
 <!-- OSS-CONTRIBUTIONS:END -->
 
+## AI infrastructure and DevOps
+
+I built a [self-hosted document intelligence platform](https://github.com/0xArx/enterprise-ai-platform/tree/codex/enterprise-platform) that answers questions about its own rollout. Qwen writes questions from the runbook, Whisper transcribes them, and the API returns the source passages alongside each answer.
+
+| What I worked on | Implementation and evidence |
+|---|---|
+| **Kubernetes and Helm** | [API and indexing workers](https://github.com/0xArx/enterprise-ai-platform/tree/codex/enterprise-platform/helm/platform) on Kind. Tested worker replacement, an upgrade, a rollback and CPU scaling from one pod to two. |
+| **Docker and GitHub Actions** | [Jevegis guardrails API](https://github.com/0xArx/jevegis/pull/1) and [Humanize card rendering](https://github.com/0xArx/Humanize/pull/1). Non-root images, health probes, Trivy scans and integration tests. |
+| **Observability** | [Prometheus metrics, Grafana dashboards and OpenTelemetry instrumentation](https://github.com/0xArx/enterprise-ai-platform/tree/codex/enterprise-platform/monitoring) for request latency, indexing and inference. |
+| **Terraform and Azure** | [Infrastructure as code](https://github.com/0xArx/enterprise-ai-platform/tree/codex/enterprise-platform/infrastructure/terraform) for private AKS, ACR, workload identity, Key Vault and PostgreSQL. Validated locally with mocked providers. |
+| **Self-hosted inference** | [Local Qwen and Whisper](https://github.com/0xArx/enterprise-ai-platform/tree/codex/enterprise-platform/audio) tested on my Mac. [GPU scheduling for vLLM](https://github.com/0xArx/enterprise-ai-platform/blob/codex/enterprise-platform/helm/platform/templates/inference.yaml) is configured and rendered, pending a GPU run. |
+
+[Architecture and deployment](https://github.com/0xArx/enterprise-ai-platform/blob/codex/enterprise-platform/README.md) · [Test results](https://github.com/0xArx/enterprise-ai-platform/blob/codex/enterprise-platform/docs/verification.md)
+
 ## Tech stack
 
 <img src="https://skillicons.dev/icons?i=py,ts,swift,pytorch,tensorflow,nextjs,react,nodejs,fastapi,postgres,supabase,redis,docker,aws,vercel,cloudflare,githubactions,linux&perline=18" alt="Main tools" width="100%">
