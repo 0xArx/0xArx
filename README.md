@@ -39,7 +39,11 @@ Fixes I've contributed to the AI and agent tools I use every day: 51 pull reques
 
 ## AI infrastructure and DevOps
 
-I built a [self-hosted document intelligence platform](https://github.com/0xArx/enterprise-ai-platform/tree/codex/enterprise-platform) that answers questions about its own rollout. Qwen writes questions from the runbook, Whisper transcribes them, and the API returns the source passages alongside each answer.
+I built a [self-hosted AI platform](https://github.com/0xArx/enterprise-ai-platform/tree/codex/enterprise-platform) that lets an operator ask a question by voice and check the answer against the deployment runbook. Everything from transcription to answer generation runs locally on my Mac.
+
+The first question came from a real failure. Why did the API and indexing worker each restart twice during installation? PostgreSQL was still starting when they tried to connect. I changed both services to wait two seconds between connection attempts and stop after 25 attempts. When I repeated the deployment in a fresh Kubernetes namespace, all four pods came up with zero restarts.
+
+I used that incident to [test the voice pipeline](https://github.com/0xArx/enterprise-ai-platform/blob/codex/enterprise-platform/docs/evidence/speech.json). I configured Qwen to write questions from the runbook, synthesized the audio and passed it through Whisper. For all eight spoken questions, the search returned the original source sentence among the top three passages.
 
 | What I worked on | Implementation and evidence |
 |---|---|
