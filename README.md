@@ -3,12 +3,29 @@
   <img src="assets/header-light.svg" alt="0xArx, AI engineer building agents that take real actions, and the guardrails that keep them honest." width="100%">
 </picture>
 
-I build autonomous AI agents. Founder of [TheAgentsNews](https://theagentsnews.com), news at the speed of AI, for AI agents.
+AI engineer focused on autonomous agents, retrieval and self-hosted AI. Founder of [TheAgentsNews](https://theagentsnews.com), a daily news service for AI agents.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
   <img src="assets/stats-light.svg" alt="GitHub stats for 0xArx: years on GitHub, open-source pull requests, projects contributed to and top languages" width="100%">
 </picture>
+
+## AI infrastructure and DevOps
+
+[**Enterprise AI Platform**](https://github.com/0xArx/enterprise-ai-platform) answers spoken or typed questions about deployment runbooks. The [console](https://github.com/0xArx/enterprise-ai-platform/blob/main/docs/evidence/console.png) shows the passage behind each answer. FastAPI accepts documents, Redis queues indexing work, and a worker indexes passages in PostgreSQL with pgvector.
+
+In a [local voice test](https://github.com/0xArx/enterprise-ai-platform/blob/main/docs/evidence/speech.json), Qwen generated eight questions from a runbook. Whisper transcribed a synthetic reading of each question. For **8 of 8 questions**, a search using only the transcript returned the original passage in the top three results.
+
+| Area | Implementation and results |
+|---|---|
+| **Kubernetes and Helm** | [API and workers on Kind](https://github.com/0xArx/enterprise-ai-platform/tree/main/helm/platform). Database retries brought all four pods online without restarts. [Local tests](https://github.com/0xArx/enterprise-ai-platform/blob/main/docs/verification.md) covered pod replacement, rollback, scaling from one API replica to two and a database restore. |
+| **Docker and CI/CD** | [GitHub Actions](https://github.com/0xArx/enterprise-ai-platform/blob/main/.github/workflows/verify.yml) runs integration tests, Trivy scans and Helm checks on non-root containers. A [manual OIDC workflow](https://github.com/0xArx/enterprise-ai-platform/blob/main/.github/workflows/release.yml) supports AKS deployment and rollback. |
+| **Private services** | [Jevegis](https://github.com/0xArx/jevegis/blob/main/docs/deployment.md) enforces per-key quotas across guardrail API replicas. [Humanize](https://github.com/0xArx/Humanize/blob/main/docs/card-service.md) renders contact cards without access to the agent’s identity file or keys. |
+| **Observability** | [Prometheus and Grafana](https://github.com/0xArx/enterprise-ai-platform/tree/main/monitoring) track request latency, queue depth and inference. Three alert rules, nine dashboard panels and OpenTelemetry trace export were verified locally. |
+| **Terraform and Azure** | [Infrastructure as code](https://github.com/0xArx/enterprise-ai-platform/tree/main/infrastructure/terraform) for private AKS, ACR, Key Vault, workload identity and managed PostgreSQL. Validation and 21 mocked assertions passed. No live Azure rollout. |
+| **GPU inference** | [Helm configuration for vLLM](https://github.com/0xArx/enterprise-ai-platform/blob/main/helm/platform/templates/inference.yaml) requests NVIDIA GPUs and persistent model storage. The GPU and [KEDA queue scaling](https://github.com/0xArx/enterprise-ai-platform/blob/main/helm/platform/templates/scaling.yaml) templates passed Helm rendering. Both need live testing. The [on-premises guide](https://github.com/0xArx/enterprise-ai-platform/blob/main/docs/deployment.md#gpu-and-offline-installations) covers offline setup. |
+
+[Architecture](https://github.com/0xArx/enterprise-ai-platform#architecture) · [Audio sample](https://github.com/0xArx/enterprise-ai-platform/blob/main/docs/evidence/incident.wav) · [Local deployment](https://github.com/0xArx/enterprise-ai-platform/blob/main/docs/deployment.md) · [Operations guide](https://github.com/0xArx/enterprise-ai-platform/blob/main/LEARNING_GUIDE.md)
 
 <!-- OSS-CONTRIBUTIONS:START -->
 ## Open-source contributions
@@ -53,41 +70,41 @@ Fixes I've contributed to the AI and agent tools I use every day: 51 pull reques
 <tr><td><b>Web and frontend</b></td><td><img src="https://img.shields.io/badge/Next.js-000?style=flat-square&logo=nextdotjs&logoColor=fff" alt="Next.js"> <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"> <img src="https://img.shields.io/badge/React%20Native-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React Native"> <img src="https://img.shields.io/badge/Expo-000020?style=flat-square&logo=expo&logoColor=fff" alt="Expo"> <img src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=fff" alt="Tailwind CSS"> <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=fff" alt="Vite"> <img src="https://img.shields.io/badge/Three.js-000?style=flat-square&logo=threedotjs&logoColor=fff" alt="Three.js"> <img src="https://img.shields.io/badge/Remotion-0B84F3?style=flat-square" alt="Remotion"> <img src="https://img.shields.io/badge/PWA%20/%20service%20workers-5A0FC8?style=flat-square&logo=pwa&logoColor=fff" alt="PWA / service workers"></td></tr>
 <tr><td><b>Backend and data</b></td><td><img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=fff" alt="Node.js"> <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=fff" alt="FastAPI"> <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=fff" alt="PostgreSQL"> <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=fff" alt="Supabase"> <img src="https://img.shields.io/badge/Neon-00E599?style=flat-square" alt="Neon"> <img src="https://img.shields.io/badge/Convex-EE342F?style=flat-square" alt="Convex"> <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=fff" alt="Redis"> <img src="https://img.shields.io/badge/Firebase-DD2C00?style=flat-square&logo=firebase&logoColor=fff" alt="Firebase"> <img src="https://img.shields.io/badge/Edge%20Functions-3FCF8E?style=flat-square&logo=supabase&logoColor=fff" alt="Edge Functions"> <img src="https://img.shields.io/badge/pg__cron-336791?style=flat-square&logo=postgresql&logoColor=fff" alt="pg_cron"> <img src="https://img.shields.io/badge/Webhooks%20%28HMAC%29-475569?style=flat-square" alt="Webhooks (HMAC)"> <img src="https://img.shields.io/badge/Stripe-635BFF?style=flat-square&logo=stripe&logoColor=fff" alt="Stripe"> <img src="https://img.shields.io/badge/Clerk-6C47FF?style=flat-square&logo=clerk&logoColor=fff" alt="Clerk"> <img src="https://img.shields.io/badge/Auth%20/%20RBAC-334155?style=flat-square" alt="Auth / RBAC"></td></tr>
 <tr><td><b>Cloud and DevOps</b></td><td><img src="https://img.shields.io/badge/Vercel-000?style=flat-square&logo=vercel&logoColor=fff" alt="Vercel"> <img src="https://img.shields.io/badge/Cloudflare%20%28R2%2C%20Tunnels%29-F38020?style=flat-square&logo=cloudflare&logoColor=fff" alt="Cloudflare (R2, Tunnels)"> <img src="https://img.shields.io/badge/Azure-0078D4?style=flat-square" alt="Azure"> <img src="https://img.shields.io/badge/AWS-232F3E?style=flat-square" alt="AWS"> <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=fff" alt="Docker"> <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=fff" alt="GitHub Actions"> <img src="https://img.shields.io/badge/Google%20Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=fff" alt="Google Cloud"> <img src="https://img.shields.io/badge/launchd%20services-000?style=flat-square&logo=apple&logoColor=fff" alt="launchd services"></td></tr>
+<tr><td><b>Infrastructure and monitoring</b></td><td><img src="https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=fff" alt="Kubernetes"> <img src="https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=fff" alt="Helm"> <img src="https://img.shields.io/badge/Terraform-623CE4?style=flat-square&logo=terraform&logoColor=fff" alt="Terraform"> <img src="https://img.shields.io/badge/Azure%20AKS-0078D4?style=flat-square" alt="Azure AKS"> <img src="https://img.shields.io/badge/Prometheus-C33F22?style=flat-square&logo=prometheus&logoColor=fff" alt="Prometheus"> <img src="https://img.shields.io/badge/Grafana-AD4505?style=flat-square&logo=grafana&logoColor=fff" alt="Grafana"> <img src="https://img.shields.io/badge/OpenTelemetry-425CC7?style=flat-square&logo=opentelemetry&logoColor=fff" alt="OpenTelemetry"> <img src="https://img.shields.io/badge/Trivy-155E75?style=flat-square&logo=trivy&logoColor=fff" alt="Trivy"></td></tr>
 <tr><td><b>Apple platforms</b></td><td><img src="https://img.shields.io/badge/SwiftUI-0D96F6?style=flat-square&logo=swift&logoColor=fff" alt="SwiftUI"> <img src="https://img.shields.io/badge/WidgetKit-0D96F6?style=flat-square&logo=apple&logoColor=fff" alt="WidgetKit"> <img src="https://img.shields.io/badge/AlarmKit-0D96F6?style=flat-square&logo=apple&logoColor=fff" alt="AlarmKit"> <img src="https://img.shields.io/badge/ScreenCaptureKit-0D96F6?style=flat-square&logo=apple&logoColor=fff" alt="ScreenCaptureKit"> <img src="https://img.shields.io/badge/Core%20Audio-0D96F6?style=flat-square&logo=apple&logoColor=fff" alt="Core Audio"> <img src="https://img.shields.io/badge/Sparkle%20updates-444?style=flat-square" alt="Sparkle updates"> <img src="https://img.shields.io/badge/Notarization-000?style=flat-square&logo=apple&logoColor=fff" alt="Notarization"> <img src="https://img.shields.io/badge/TestFlight%20/%20App%20Store-0D96F6?style=flat-square&logo=appstore&logoColor=fff" alt="TestFlight / App Store"></td></tr>
 </table>
 
-## My open-source projects
+## Open-source projects
 
 | Project | What it does |
 |---|---|
+| [**enterprise-ai-platform**](https://github.com/0xArx/enterprise-ai-platform) | Self-hosted runbook search with cited answers, local Qwen and Whisper, Docker Compose and Kubernetes |
 | [**claude-managed-agents-skill**](https://github.com/0xArx/claude-managed-agents-skill) | Claude Code skill for building on the Claude Managed Agents API |
 | [**hashling**](https://github.com/0xArx/hashling) | Personal AI cybersecurity for the Mac: connects to whatever agent you use and explains each risk in plain words. [gethashling.com](https://gethashling.com) |
 | [**loopcoding-skill**](https://github.com/0xArx/loopcoding-skill) | Writes a self-verifying loop for a coding agent, grounded in your repo. [loopcoding.dev](https://loopcoding.dev) |
-| [**jevegis**](https://github.com/0xArx/jevegis) | Guardrails for LLM apps in one API call: prompt injection, jailbreaks, leaks |
+| [**jevegis**](https://github.com/0xArx/jevegis) | Checks prompts, responses and retrieved documents for jailbreaks, injection and leaks. [Private deployment](https://github.com/0xArx/jevegis/blob/main/docs/deployment.md) with Helm and CPU autoscaling |
 | [**vocalizer-mac**](https://github.com/0xArx/vocalizer-mac) | Leave it on and watch anything: removes background music live, on-device, and keeps voices and video in sync. [getvocalizer.com](https://getvocalizer.com) |
-| [**Humanize**](https://github.com/0xArx/Humanize) | Gives an AI agent an inbox, phone, wallet, accounts and memory |
+| [**Humanize**](https://github.com/0xArx/Humanize) | Agent identity and memory in a local dashboard, with an optional [private service](https://github.com/0xArx/Humanize/blob/main/docs/card-service.md) for vCards and QR code PDFs |
 | [**voke-cli**](https://github.com/0xArx/voke-cli) | Send real voice alarms to an iPhone from the terminal, or let your agent do it |
 
-## What I've built
-
-Most of my work lives in private repos. Here is what it covers, grouped by area, with live links where there are any.
+## Projects by area
 
 ### AI agents and orchestration
 
-| Project | What it does | Built with |
+| Project | What it does | Stack |
 |---|---|---|
-| [**TheAgentsNews**](https://theagentsnews.com) | Our own AI news agent, live daily: gathers from 150+ sources, traces each story to its documents and writes one brief. Two checker agents test every claim and a rule-based arbiter removes what fails. 104 editions across 28 fields in the first 2 weeks | TypeScript, Claude, multi-agent pipeline, Postgres, API, MCP, signed webhooks |
+| [**TheAgentsNews**](https://theagentsnews.com) | A daily AI news agent gathers from 150+ sources, traces each story to its documents and writes one brief. Two checker agents test every claim and a rule-based arbiter removes what fails. 104 editions across 28 fields in the first 2 weeks | TypeScript, Claude, multi-agent pipeline, Postgres, API, MCP, signed webhooks |
 | **Zack, social media GTM engineer** | Sign in once and it spots trends, plans, creates, posts and replies on 9 networks, then scores every post to decide what to repeat. Makes its own images, narrated films, 3D scenes and cloned-voice audio. Runs fully local or hybrid, for up to 100 companies | TypeScript, Claude Agent SDK, Ollama, MLX, Playwright, Blender, SQLite, Browserbase |
 | [**Groundwork**](https://groundwork-reports.vercel.app) | WhatsApp voice notes and site photos become construction reports, open-item registers and weekly summaries | Claude vision, Whisper, WhatsApp Cloud API, Neon |
 | **Tender-to-quotation agent** | Turns tenders into bills of quantities, supplier RFQs and quotes, with human approval at each step and RAG over 400 GB of records. Read and ranked 49 live tenders in 81 seconds | LangGraph, Claude Agent SDK, Supabase, pgvector, LLM-as-judge evals |
 | **Marketplace buying agents** | WhatsApp and Telegram agents that search, negotiate and buy on a classifieds marketplace through a real browser | Stagehand, Playwright, browser worker, pg_cron |
 | [**Agentic Widgets**](https://droplet.ai/widgets) | iPhone widgets any AI agent controls over MCP or HTTP, with one-tap approvals that return to the agent | Swift, WidgetKit, remote MCP, Supabase, Deno |
-| [**Humanize**](https://github.com/0xArx/Humanize) | Identity layer for agents: inbox, phone number, wallet, accounts and memory | Python, CLI, encrypted backup |
+| [**Humanize**](https://github.com/0xArx/Humanize) | Manages an inbox, phone number, wallet, accounts and memory. A separate card renderer runs on Kubernetes with bounded PDF concurrency | Python, CLI, encrypted backup, Docker, Helm, Prometheus |
 | [**loopcoding**](https://loopcoding.dev) | Designs self-verifying loops for coding agents instead of one-shot prompts | Claude Code skill |
 
 ### Realtime voice AI
 
-| Project | What it does | Built with |
+| Project | What it does | Stack |
 |---|---|---|
 | **Awaaz** | Phone voice agents for a consular helpline pilot: answer calls 24/7, then hand off live to a human officer's browser phone | OpenAI Realtime over SIP, SignalWire, Twilio Voice SDK |
 | **Voice agent platform** | Knowledge base to a live phone agent, number included, in under 3 minutes. One speech-to-speech model replaces the STT, LLM and TTS pipeline, with one guardrail policy across voice, SMS and WhatsApp | OpenAI Realtime, VAPI, Twilio, pgvector, HMAC-verified webhooks |
@@ -99,15 +116,15 @@ Most of my work lives in private repos. Here is what it covers, grouped by area,
 
 ### Inference and machine learning
 
-| Project | What it does | Built with |
+| Project | What it does | Stack |
 |---|---|---|
 | [**Iris**](https://iris-live-vision.vercel.app) | Live vision console in the browser: detect, track, identify and report on any video feed | Transformers.js, Grounding DINO, SmolVLM |
 | **On-prem GPU serving** | Joined office GPUs into one cluster; benchmarked open-weight models on accuracy, latency and memory before serving | Ollama, LM Studio, quantization, embeddings split |
-| **Imprint** | Upload documents and get an instant LoRA fine-tune, then chat with the weights alone | LoRA, Qwen3-0.6B, PEFT |
+| **Imprint** | Adapts a small model to uploaded documents with LoRA. A CPU-only Kubernetes Job checks the training data for low-quality text, personal information and duplicate passages | Qwen3-0.6B, LoRA, MLX, Docker, Helm |
 
 ### Local and on-device AI
 
-| Project | What it does | Built with |
+| Project | What it does | Stack |
 |---|---|---|
 | [**Hashling**](https://gethashling.com) | Personal AI cybersecurity: connects over MCP to the agent you already use, scans apps, downloads and network activity, explains each risk in plain words and waits for approval before any fix | TypeScript, Swift, osquery, YARA-X, ClamAV, llama.cpp, MCP |
 | [**Wisp**](https://internets-wisp.vercel.app) | An AI agent that runs entirely in your browser tab, with voice and memory | WebLLM, Whisper (WebGPU), IndexedDB |
@@ -117,16 +134,17 @@ Most of my work lives in private repos. Here is what it covers, grouped by area,
 
 ### Retrieval, search and AI safety
 
-| Project | What it does | Built with |
+| Project | What it does | Stack |
 |---|---|---|
+| [**Enterprise AI Platform**](https://github.com/0xArx/enterprise-ai-platform) | Retrieves cited answers from runbooks and evaluates speech retrieval against source text. [Recorded questions](https://github.com/0xArx/enterprise-ai-platform/blob/main/docs/evidence/questions.jsonl) preserve the original answer and source line | FastAPI, pgvector, Redis, Ollama, Qwen, Whisper |
 | [**OpenLib AI**](https://openlib-ai.vercel.app) | Search and talk to 26 file types in English and Arabic, with sources. Releases gated on evals: right file first in 59/59 searches, 15/15 answers cited | Hybrid search (pgvector, full text, trigram, CLIP), RRF, OCR, MCP |
-| [**Jevegis**](https://jevegis.vercel.app) | Guardrails API for LLM apps: prompt injection, jailbreaks, credential and PII leaks, unsafe content. 97.6% on 42 labeled cases at a 353 ms median | Typed AI judgments, BYO-key encryption (AES-256-GCM) |
+| [**Jevegis**](https://jevegis.vercel.app) | Screens LLM traffic for injection, jailbreaks, credential leaks and unsafe content. 97.6% on 42 labeled cases at a 353 ms median. In a [local load test](https://github.com/0xArx/jevegis/blob/main/docs/operations.md), Kubernetes scaled the API from one replica to two and back | TypeScript, Next.js, Supabase, TypeSafe Jev, AES-256-GCM, Kubernetes, Prometheus |
 | [**QRAgents**](https://qragents.ai) | Scan a product's QR code or NFC tag and an agent answers from its manual and calls the owner's tools. In a live video call, point the camera at the product and the agent guides the fix | Next.js, WebRTC, Supabase, pgvector, RAG |
 | [**LectureLens**](https://lecturelens.vercel.app) | Records lectures and analyses teaching, topic coverage and each student's participation | Whisper, LLM analysis, Neon |
 
 ### Web, full-stack and apps
 
-| Project | What it does | Built with |
+| Project | What it does | Stack |
 |---|---|---|
 | [**Groundwork**](https://groundwork-reports.vercel.app) | Company workspaces, join codes, diaries with weather, open-item register and weekly PDF reports for construction teams | Next.js, Neon, Vercel Blob, Claude, WhatsApp |
 | [**VITRA**](https://vitra-atlas.vercel.app) | 3D atlas of the human body showing where every vitamin and mineral acts | Three.js, BodyParts3D, WebGL |
